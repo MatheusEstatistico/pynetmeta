@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use pynetmeta, please cite it as below, together with the netmeta paper."
+title: "pynetmeta: frequentist network meta-analysis in Python"
+type: software
+authors:
+  - family-names: "YOUR_FAMILY_NAME"
+    given-names: "YOUR_GIVEN_NAMES"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+license: MIT
+repository-code: "https://github.com/YOUR_GITHUB_USER/pynetmeta"
+keywords:
+  - network meta-analysis
+  - meta-analysis
+  - evidence synthesis
+  - Python
+references:
+  - type: article
+    authors:
+      - family-names: Balduzzi
+        given-names: Sara
+      - family-names: Rücker
+        given-names: Gerta
+      - family-names: Nikolakopoulou
+        given-names: Adriani
+      - family-names: Papakonstantinou
+        given-names: Theodoros
+      - family-names: Salanti
+        given-names: Georgia
+      - family-names: Efthimiou
+        given-names: Orestis
+      - family-names: Schwarzer
+        given-names: Guido
+    title: "netmeta: An R package for network meta-analysis using frequentist methods"
+    journal: "Journal of Statistical Software"
+    volume: 106
+    issue: 2
+    year: 2023
+    doi: 10.18637/jss.v106.i02
