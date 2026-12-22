@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      - name: Ruff (lint)
+        run: uvx ruff check --output-format=github .
+      - name: Ruff (format)
+        run: uvx ruff format --check .
+
+  tests:
+    name: Tests (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python-version: ["3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          python-version: ${{ matrix.python-version }}
+          enable-cache: true
+      - name: Check for package code
+        id: code
+        run: |
+          if [ -d src/pynetmeta ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Skip notice
+        if: steps.code.outputs.present != 'true'
+        run: echo "src/pynetmeta does not exist yet; tests are skipped."
+      - name: Install
+        if: steps.code.outputs.present == 'true'
+        run: uv sync
+      - name: Run tests
+        if: steps.code.outputs.present == 'true'
+        run: uv run --no-sync pytest --cov --cov-report=xml
