@@ -1,0 +1,37 @@
+name: Bug report
+description: Report a wrong result, an error or a crash.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. If a result differs from netmeta, please include the R code, its output and the netmeta version.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Minimal example
+      description: Python code and data that reproduce the problem.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: netmeta
+    attributes:
+      label: netmeta comparison (if relevant)
+      description: The equivalent R code and its output.
+      render: r
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: |
+        Versions of pynetmeta, Python, NumPy and SciPy, and your operating system.
+    validations:
+      required: true
