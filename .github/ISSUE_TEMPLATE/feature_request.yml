@@ -1,0 +1,21 @@
+name: Method or feature request
+description: Suggest a method, an option or an output.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: request
+    attributes:
+      label: What should pynetmeta do?
+      description: The method, option or output, and the analysis it would help with.
+    validations:
+      required: true
+  - type: input
+    id: reference
+    attributes:
+      label: Reference
+      description: DOI of the paper that defines the method, if any.
+  - type: input
+    id: r-equivalent
+    attributes:
+      label: Equivalent in R
+      description: The netmeta (or other R) function and arguments, if any.
